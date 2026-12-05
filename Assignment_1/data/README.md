@@ -1,21 +1,39 @@
-# Data – Assignment 1
+# Data – Assignment 1: Retail Management System
 
-## Overview
-This folder contains the dataset used for the Retail Management System assignment.
+## 1. Overview
 
-The dataset serves as the foundation for database creation, data manipulation, cleaning, validation, and SQL-based analysis.
+This folder contains the datasets used to create and populate the Retail Management Database using MongoDB.
 
-## Purpose
-- Store the original retail dataset.
-- Provide input data for database operations.
-- Support data cleaning and validation.
-- Enable meaningful analysis of retail information.
+The data is organised into three main collections: Customers, Products, and Orders.
 
-## Contents
-This folder contains the dataset files used in Assignment 1.
+## 2. Database Collections
 
-## Usage
-The dataset was used to populate the Retail Management Database and perform the required SQL operations.
+| Collection | Expected Records | Description |
+|---|---:|---|
+| customers | 15 | Stores customer-related information. |
+| products | 20 | Stores product details, prices, and stock information. |
+| orders | 30 | Stores customer orders and associated product details. |
+
+## 3. Purpose of the Dataset
+
+The datasets are used to:
+- Populate the MongoDB database.
+- Establish relationships between customers, products, and orders.
+- Perform CRUD operations.
+- Execute MongoDB queries and aggregation pipelines.
+- Conduct data cleaning and validation.
+
+## 4. Database Information
+
+- Database Name: `retail_management_db`
+- Database Type: NoSQL
+- Database Technology: MongoDB
+- Interface: MongoDB Compass
+
+## 5. Expected Outcome
+
+The datasets provide the input required to create and manage the Retail Management Database and perform the required database operations and validation checks.
 
 **Assignment:** 1 – Retail Management System  
-**Course:** Database Management Systems (DBMS)
+**Student:** Khushi Nagpal  
+**Roll Number:** 075112
