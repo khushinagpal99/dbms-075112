@@ -1,0 +1,142 @@
+[
+    {
+        "product_id": 201,
+        "product_name": "Wireless Mouse",
+        "category": "Electronics",
+        "price": 799,
+        "stock": 50
+    },
+    {
+        "product_id": 202,
+        "product_name": "Cotton T-Shirt",
+        "category": "Clothing",
+        "price": 599,
+        "stock": 30
+    },
+    {
+        "product_id": 203,
+        "product_name": "Headphones",
+        "category": "Electronics",
+        "price": 1499,
+        "stock": 20
+    },
+    {
+        "product_id": 204,
+        "product_name": "Water Bottle",
+        "category": "Home",
+        "price": 399,
+        "stock": 75
+    },
+    {
+        "product_id": 205,
+        "product_name": "Running Shoes",
+        "category": "Footwear",
+        "price": 2499,
+        "stock": 18
+    },
+    {
+        "product_id": 206,
+        "product_name": "Notebook Set",
+        "category": "Stationery",
+        "price": 249,
+        "stock": 100
+    },
+    {
+        "product_id": 207,
+        "product_name": "Bluetooth Speaker",
+        "category": "Electronics",
+        "price": 1899,
+        "stock": 25
+    },
+    {
+        "product_id": 208,
+        "product_name": "Denim Jeans",
+        "category": "Clothing",
+        "price": 1799,
+        "stock": 22
+    },
+    {
+        "product_id": 209,
+        "product_name": "Desk Lamp",
+        "category": "Home",
+        "price": 999,
+        "stock": 35
+    },
+    {
+        "product_id": 210,
+        "product_name": "Backpack",
+        "category": "Accessories",
+        "price": 1299,
+        "stock": 28
+    },
+    {
+        "product_id": 211,
+        "product_name": "Coffee Mug",
+        "category": "Home",
+        "price": 299,
+        "stock": 60
+    },
+    {
+        "product_id": 212,
+        "product_name": "Smart Watch",
+        "category": "Electronics",
+        "price": 3499,
+        "stock": 15
+    },
+    {
+        "product_id": 213,
+        "product_name": "Formal Shirt",
+        "category": "Clothing",
+        "price": 1199,
+        "stock": 24
+    },
+    {
+        "product_id": 214,
+        "product_name": "Yoga Mat",
+        "category": "Fitness",
+        "price": 899,
+        "stock": 40
+    },
+    {
+        "product_id": 215,
+        "product_name": "Sunglasses",
+        "category": "Accessories",
+        "price": 699,
+        "stock": 32
+    },
+    {
+        "product_id": 216,
+        "product_name": "Power Bank",
+        "category": "Electronics",
+        "price": 1599,
+        "stock": 27
+    },
+    {
+        "product_id": 217,
+        "product_name": "Watercolor Set",
+        "category": "Stationery",
+        "price": 499,
+        "stock": 45
+    },
+    {
+        "product_id": 218,
+        "product_name": "Casual Sandals",
+        "category": "Footwear",
+        "price": 1099,
+        "stock": 20
+    },
+    {
+        "product_id": 219,
+        "product_name": "Cushion Cover",
+        "category": "Home",
+        "price": 349,
+        "stock": 55
+    },
+    {
+        "product_id": 220,
+        "product_name": "Travel Pouch",
+        "category": "Accessories",
+        "price": 449,
+        "stock": 48
+    }
+]
