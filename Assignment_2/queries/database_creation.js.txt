@@ -1,0 +1,12 @@
+
+// Query 01: Create database and collection
+
+use air_quality_db;
+
+db.createCollection("air_quality_records");
+
+// Display collection names
+show collections;
+
+// Count documents in the collection
+db.air_quality_records.countDocuments();

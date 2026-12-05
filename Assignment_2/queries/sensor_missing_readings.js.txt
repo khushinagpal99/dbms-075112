@@ -1,0 +1,91 @@
+
+ // Query 08: Count missing readings across selected variables
+
+db.air_quality_records.aggregate([
+  {
+    $group: {
+      _id: null,
+      Total_Readings: { $sum: 1 },
+
+      Missing_CO: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$CO(GT)" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_NMHC: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$NMHC(GT)" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_C6H6: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$C6H6(GT)" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_NOx: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$NOx(GT)" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_NO2: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$NO2(GT)" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_Temperature: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$T" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_Humidity: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$RH" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      },
+
+      Missing_Absolute_Humidity: {
+        $sum: {
+          $cond: [
+            { $eq: [{ $type: "$AH" }, "missing"] },
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+]);

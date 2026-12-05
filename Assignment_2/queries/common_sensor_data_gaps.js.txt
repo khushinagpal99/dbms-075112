@@ -1,0 +1,20 @@
+
+ // Query 09: Identify records with all eight measurements missing
+
+db.air_quality_records.aggregate([
+  {
+    $match: {
+      "PT08.S1(CO)": { $exists: false },
+      "PT08.S2(NMHC)": { $exists: false },
+      "PT08.S3(NOx)": { $exists: false },
+      "PT08.S4(NO2)": { $exists: false },
+      "PT08.S5(O3)": { $exists: false },
+      T: { $exists: false },
+      RH: { $exists: false },
+      AH: { $exists: false }
+    }
+  },
+  {
+    $count: "Records_With_All_Eight_Missing"
+  }
+]);

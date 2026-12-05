@@ -1,0 +1,32 @@
+
+// Query 06: Calculate average CO concentration by hour
+
+db.air_quality_records.aggregate([
+  {
+    $match: {
+      "CO(GT)": { $type: "number" },
+      Time: { $type: "string" }
+    }
+  },
+  {
+    $addFields: {
+      Hour: {
+        $toInt: {
+          $substrBytes: ["$Time", 0, 2]
+        }
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$Hour",
+      Average_CO: { $avg: "$CO(GT)" },
+      Total_Valid_Readings: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      Average_CO: -1
+    }
+  }
+]);

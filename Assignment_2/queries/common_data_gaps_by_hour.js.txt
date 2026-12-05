@@ -1,0 +1,56 @@
+
+ // Query 12: Analyse common missing-data patterns by hour
+
+db.air_quality_records.aggregate([
+  {
+    $addFields: {
+      Hour: {
+        $toInt: {
+          $substrBytes: ["$Time", 0, 2]
+        }
+      },
+      Common_Data_Gap: {
+        $cond: [
+          {
+            $and: [
+              { $eq: [{ $type: "$PT08.S1(CO)" }, "missing"] },
+              { $eq: [{ $type: "$PT08.S2(NMHC)" }, "missing"] },
+              { $eq: [{ $type: "$PT08.S3(NOx)" }, "missing"] },
+              { $eq: [{ $type: "$PT08.S4(NO2)" }, "missing"] },
+              { $eq: [{ $type: "$PT08.S5(O3)" }, "missing"] },
+              { $eq: [{ $type: "$T" }, "missing"] },
+              { $eq: [{ $type: "$RH" }, "missing"] },
+              { $eq: [{ $type: "$AH" }, "missing"] }
+            ]
+          },
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$Hour",
+      Total_Readings: { $sum: 1 },
+      Common_Gaps: { $sum: "$Common_Data_Gap" }
+    }
+  },
+  {
+    $project: {
+      Total_Readings: 1,
+      Common_Gaps: 1,
+      Gap_Percentage: {
+        $multiply: [
+          { $divide: ["$Common_Gaps", "$Total_Readings"] },
+          100
+        ]
+      }
+    }
+  },
+  {
+    $sort: {
+      Gap_Percentage: -1
+    }
+  }
+]);

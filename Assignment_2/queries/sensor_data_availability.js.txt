@@ -1,0 +1,81 @@
+
+ // Query 11: Calculate sensor data availability percentages
+
+db.air_quality_records.aggregate([
+  {
+    $group: {
+      _id: null,
+      Readings: { $sum: 1 },
+
+      Valid_CO: {
+        $sum: { $cond: [{ $isNumber: "$CO(GT)" }, 1, 0] }
+      },
+
+      Valid_NMHC: {
+        $sum: { $cond: [{ $isNumber: "$NMHC(GT)" }, 1, 0] }
+      },
+
+      Valid_C6H6: {
+        $sum: { $cond: [{ $isNumber: "$C6H6(GT)" }, 1, 0] }
+      },
+
+      Valid_NOx: {
+        $sum: { $cond: [{ $isNumber: "$NOx(GT)" }, 1, 0] }
+      },
+
+      Valid_NO2: {
+        $sum: { $cond: [{ $isNumber: "$NO2(GT)" }, 1, 0] }
+      },
+
+      Valid_Temperature: {
+        $sum: { $cond: [{ $isNumber: "$T" }, 1, 0] }
+      },
+
+      Valid_Humidity: {
+        $sum: { $cond: [{ $isNumber: "$RH" }, 1, 0] }
+      },
+
+      Valid_Absolute_Humidity: {
+        $sum: { $cond: [{ $isNumber: "$AH" }, 1, 0] }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      Readings: 1,
+
+      CO_Availability: {
+        $multiply: [{ $divide: ["$Valid_CO", "$Readings"] }, 100]
+      },
+
+      NMHC_Availability: {
+        $multiply: [{ $divide: ["$Valid_NMHC", "$Readings"] }, 100]
+      },
+
+      C6H6_Availability: {
+        $multiply: [{ $divide: ["$Valid_C6H6", "$Readings"] }, 100]
+      },
+
+      NOx_Availability: {
+        $multiply: [{ $divide: ["$Valid_NOx", "$Readings"] }, 100]
+      },
+
+      NO2_Availability: {
+        $multiply: [{ $divide: ["$Valid_NO2", "$Readings"] }, 100]
+      },
+
+      Temperature_Availability: {
+        $multiply: [{ $divide: ["$Valid_Temperature", "$Readings"] }, 100]
+      },
+
+      Humidity_Availability: {
+        $multiply: [{ $divide: ["$Valid_Humidity", "$Readings"] }, 100]
+      },
+
+      Absolute_Humidity_Availability: {
+        $multiply: [{ $divide: ["$Valid_Absolute_Humidity", "$Readings"] }, 100]
+      }
+    }
+  }
+]);

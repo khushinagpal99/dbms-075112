@@ -1,0 +1,34 @@
+
+ // Query 07: Calculate average NOx and NO2 by hour
+
+db.air_quality_records.aggregate([
+  {
+    $match: {
+      "NOx(GT)": { $type: "number" },
+      "NO2(GT)": { $type: "number" },
+      Time: { $type: "string" }
+    }
+  },
+  {
+    $addFields: {
+      Hour: {
+        $toInt: {
+          $substrBytes: ["$Time", 0, 2]
+        }
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$Hour",
+      Average_NOx: { $avg: "$NOx(GT)" },
+      Average_NO2: { $avg: "$NO2(GT)" },
+      Valid_Readings: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      Average_NOx: -1
+    }
+  }
+]);

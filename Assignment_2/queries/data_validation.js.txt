@@ -1,0 +1,27 @@
+
+// Query 02: Validate the imported dataset
+
+// 1. Count total documents
+db.air_quality_records.countDocuments();
+
+// 2. Count documents missing the Date field
+db.air_quality_records.countDocuments({
+  Date: { $exists: false }
+});
+
+// 3. Count documents missing the Time field
+db.air_quality_records.countDocuments({
+  Time: { $exists: false }
+});
+
+// 4. Count documents missing the Date-Time field
+db.air_quality_records.countDocuments({
+  "Date-Time": { $exists: false }
+});
+
+// 5. Check Date-Time format failures
+db.air_quality_records.countDocuments({
+  "Date-Time": {
+    $not: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
+  }
+});
