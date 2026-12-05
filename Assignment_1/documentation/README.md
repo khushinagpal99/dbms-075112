@@ -1,26 +1,43 @@
-# Documentation – Assignment 1
+# Documentation – Assignment 1: Retail Management System
 
-## Overview
-This folder contains the supporting documentation for the Retail Management System assignment.
+## 1. Overview
 
-The documentation explains the dataset structure, variables, data cleaning procedures, and validation results.
+This folder contains the documentation prepared for the Retail Management System assignment using MongoDB.
 
-## Files Included
+It explains the database structure, dataset characteristics, collection details, and data cleaning and validation procedures.
 
-| File Name | Description |
-|---|---|
-| Dataset_Description.md | Provides an overview of the dataset, its purpose, and structure. |
-| Data_Dictionary.md | Explains the variables, their meanings, and data types. |
-| Cleaning_Validation_Log.md | Documents data cleaning activities, validation checks, and their results. |
+## 2. Documentation Contents
 
-## Purpose
-- Maintain proper project documentation.
-- Explain the structure and characteristics of the dataset.
-- Record data cleaning and validation activities.
-- Provide transparency regarding the quality of the data.
+The documentation covers the following areas:
 
-## Outcome
-The documentation provides a clear record of the dataset and the procedures followed during database preparation and validation.
+### Dataset Description
+Provides an overview of the retail dataset, its purpose, structure, and the three MongoDB collections.
+
+### Data Dictionary
+Explains the fields stored in the Customers, Products, and Orders collections, including their descriptions and data types.
+
+### Data Cleaning and Validation Log
+Documents the data quality checks performed on the database, the issues investigated, and the actual validation results.
+
+## 3. Validation Areas
+
+The documentation records checks relating to:
+
+- Duplicate customer identifiers.
+- Missing or incomplete customer information.
+- Negative product prices and stock values.
+- Invalid order item quantities.
+- Customer and product reference integrity.
+- Overall database consistency.
+
+## 4. Purpose
+
+The purpose of this documentation is to maintain a clear record of the database design, dataset structure, and validation activities performed during the assignment.
+
+## 5. Outcome
+
+The documentation provides a structured explanation of the Retail Management Database and supports the verification of its accuracy and consistency.
 
 **Assignment:** 1 – Retail Management System  
-**Course:** Database Management Systems (DBMS)
+**Student:** Khushi Nagpal  
+**Roll Number:** 075112
