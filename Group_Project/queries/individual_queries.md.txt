@@ -1,0 +1,418 @@
+
+// ============================================================
+// NETFLIX DBMS PROJECT
+// MEMBER 1 - INDIVIDUAL PROBLEM STATEMENT (PS01)
+//
+// Problem Statement:
+// How has Netflix's content catalogue evolved over the years?
+//
+// Database: netflix_project
+// Collection: netflix_titles
+// Stakeholder: Content Portfolio Manager
+// ============================================================
+
+
+// ------------------------------------------------------------
+// 1. DATABASE SELECTION
+// ------------------------------------------------------------
+
+use("netflix_project");
+
+
+// ------------------------------------------------------------
+// 2. DATASET OVERVIEW AND VALIDATION
+// ------------------------------------------------------------
+
+// 2.1 Total number of records
+db.netflix_titles.countDocuments({});
+
+// 2.2 Total unique show IDs
+db.netflix_titles.distinct("show_id").length;
+
+// 2.3 Check duplicate show IDs
+db.netflix_titles.aggregate([
+    {
+        $group: {
+            _id: "$show_id",
+            count: { $sum: 1 }
+        }
+    },
+    {
+        $match: {
+            count: { $gt: 1 }
+        }
+    }
+]);
+
+// 2.4 Count missing addition years
+db.netflix_titles.countDocuments({
+    added_year: null
+});
+
+// 2.5 Count missing release years
+db.netflix_titles.countDocuments({
+    release_year: null
+});
+
+// 2.6 Check records with invalid or missing year data
+db.netflix_titles.find({
+    $or: [
+        { release_year: { $not: { $type: "number" } } },
+        { added_year: { $not: { $type: "number" } } }
+    ]
+});
+
+
+// ------------------------------------------------------------
+// 3. AGGREGATION 1
+// NUMBER OF TITLES BY RELEASE YEAR
+// ------------------------------------------------------------
+
+// Purpose:
+// To identify the distribution of Netflix titles
+// according to their original release year.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            release_year: { $type: "number" }
+        }
+    },
+    {
+        $group: {
+            _id: "$release_year",
+            totalTitles: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            _id: 1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            releaseYear: "$_id",
+            totalTitles: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 4. AGGREGATION 2
+// NUMBER OF TITLES ADDED TO NETFLIX EACH YEAR
+// ------------------------------------------------------------
+
+// Purpose:
+// To understand Netflix's yearly catalogue expansion.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            added_year: { $type: "number" }
+        }
+    },
+    {
+        $group: {
+            _id: "$added_year",
+            totalTitlesAdded: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            _id: 1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            addedYear: "$_id",
+            totalTitlesAdded: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 5. AGGREGATION 3
+// MOVIES VS TV SHOWS ADDED EACH YEAR
+// ------------------------------------------------------------
+
+// Purpose:
+// To compare yearly additions of Movies and TV Shows.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            added_year: { $type: "number" },
+            type: {
+                $in: ["Movie", "TV Show"]
+            }
+        }
+    },
+    {
+        $group: {
+            _id: {
+                year: "$added_year",
+                contentType: "$type"
+            },
+            totalTitles: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            "_id.year": 1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            addedYear: "$_id.year",
+            contentType: "$_id.contentType",
+            totalTitles: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 6. AGGREGATION 4
+// TIME GAP BETWEEN RELEASE AND NETFLIX ADDITION
+// ------------------------------------------------------------
+
+// Purpose:
+// To calculate the calendar-year difference between
+// a title's release and its addition to Netflix.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            release_year: { $type: "number" },
+            added_year: { $type: "number" }
+        }
+    },
+    {
+        $addFields: {
+            yearsBetween: {
+                $subtract: [
+                    "$added_year",
+                    "$release_year"
+                ]
+            }
+        }
+    },
+    {
+        $group: {
+            _id: "$yearsBetween",
+            totalTitles: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            _id: 1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            yearsBetween: "$_id",
+            totalTitles: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 7. AGGREGATION 4A
+// TIME GAP EXCLUDING NEGATIVE VALUES
+// ------------------------------------------------------------
+
+// Purpose:
+// To examine titles added in or after their release year.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            release_year: { $type: "number" },
+            added_year: { $type: "number" }
+        }
+    },
+    {
+        $addFields: {
+            yearsBetween: {
+                $subtract: [
+                    "$added_year",
+                    "$release_year"
+                ]
+            }
+        }
+    },
+    {
+        $match: {
+            yearsBetween: { $gte: 0 }
+        }
+    },
+    {
+        $group: {
+            _id: "$yearsBetween",
+            totalTitles: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            _id: 1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            yearsBetween: "$_id",
+            totalTitles: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 8. ADDITIONAL ANALYSIS
+// CONTENT TYPE DISTRIBUTION
+// ------------------------------------------------------------
+
+// Purpose:
+// To identify the overall proportion of Movies and TV Shows.
+
+db.netflix_titles.aggregate([
+    {
+        $group: {
+            _id: "$type",
+            totalTitles: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            totalTitles: -1
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            contentType: "$_id",
+            totalTitles: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 9. ADDITIONAL ANALYSIS
+// YEAR WITH THE HIGHEST NUMBER OF ADDITIONS
+// ------------------------------------------------------------
+
+// Purpose:
+// To identify the year with the highest number of titles added.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            added_year: { $type: "number" }
+        }
+    },
+    {
+        $group: {
+            _id: "$added_year",
+            totalTitlesAdded: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+            totalTitlesAdded: -1
+        }
+    },
+    {
+        $limit: 1
+    },
+    {
+        $project: {
+            _id: 0,
+            year: "$_id",
+            totalTitlesAdded: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 10. ADDITIONAL ANALYSIS
+// RELEASE-TO-ADDITION GAP BY CONTENT TYPE
+// ------------------------------------------------------------
+
+// Purpose:
+// To compare the release-to-addition gap for Movies
+// and TV Shows.
+
+db.netflix_titles.aggregate([
+    {
+        $match: {
+            release_year: { $type: "number" },
+            added_year: { $type: "number" }
+        }
+    },
+    {
+        $addFields: {
+            yearsBetween: {
+                $subtract: [
+                    "$added_year",
+                    "$release_year"
+                ]
+            }
+        }
+    },
+    {
+        $group: {
+            _id: "$type",
+            averageGap: {
+                $avg: "$yearsBetween"
+            },
+            minimumGap: {
+                $min: "$yearsBetween"
+            },
+            maximumGap: {
+                $max: "$yearsBetween"
+            },
+            totalTitles: {
+                $sum: 1
+            }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            contentType: "$_id",
+            averageGap: {
+                $round: ["$averageGap", 2]
+            },
+            minimumGap: 1,
+            maximumGap: 1,
+            totalTitles: 1
+        }
+    }
+]);
+
+
+// ------------------------------------------------------------
+// 11. INDEX CREATION
+// ------------------------------------------------------------
+
+// Purpose:
+// To ensure unique identification of every Netflix title.
+
+db.netflix_titles.createIndex(
+    { show_id: 1 },
+    { unique: true }
+);
+
+
+// ============================================================
+// END OF MEMBER 1 - PS01 QUERIES
+// ============================================================
