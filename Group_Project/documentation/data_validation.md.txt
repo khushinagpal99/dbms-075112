@@ -1,0 +1,281 @@
+
+# NETFLIX DBMS PROJECT
+# DATA VALIDATION REPORT
+
+## 1. Objective
+
+The objective of data validation is to ensure that the cleaned Netflix dataset is accurate, consistent, complete where expected, and suitable for MongoDB storage and analysis.
+
+The validation process checks record counts, unique identifiers, missing values, data types, content categories and date consistency.
+
+---
+
+## 2. Dataset Overview
+
+| Parameter | Actual Result |
+|---|---:|
+| Total records | 8,807 |
+| Total columns | 14 |
+| Unique show_id values | 8,807 |
+| Duplicate show_id values | 0 |
+| Duplicate complete rows | 0 |
+| Missing show_id values | 0 |
+| Missing title values | 0 |
+
+**Result:** All 8,807 records have a unique identifier. No completely duplicated rows were found.
+
+---
+
+## 3. Detailed Validation Checks
+
+### A. Record Count Validation
+
+Query:
+```javascript
+db.netflix_titles.countDocuments({})
+```
+
+Actual Result: 8,807 records.
+
+Status: PASS
+
+The cleaned dataset contains 8,807 title records.
+
+### B. Unique Identifier Validation
+
+Query:
+```javascript
+db.netflix_titles.distinct("show_id").length
+```
+
+Actual Result: 8,807 unique identifiers.
+
+Status: PASS
+
+All records have unique show_id values.
+
+### C. Duplicate Identifier Validation
+
+Query:
+```javascript
+db.netflix_titles.aggregate([
+  {
+    $group: {
+      _id: "$show_id",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      count: { $gt: 1 }
+    }
+  }
+])
+```
+
+Actual Result: 0 duplicate show_id groups.
+
+Status: PASS
+
+No duplicate identifiers were found.
+
+### D. Missing Value Validation
+
+Actual missing-value counts from the cleaned CSV:
+
+| Field | Missing Values |
+|---|---:|
+| show_id | 0 |
+| type | 0 |
+| title | 0 |
+| director | 2,634 |
+| cast | 825 |
+| countries | 831 |
+| genres | 0 |
+| date_added | 10 |
+| added_year | 10 |
+| release_year | 0 |
+| rating | 7 |
+| duration_minutes | 2,676 |
+| season_count | 6,131 |
+| description | 0 |
+
+**Interpretation:**
+
+- The 10 missing date_added values correspond to 10 missing added_year values.
+- Missing director, cast and country information is retained rather than artificially filled.
+- The 2,676 missing duration_minutes values correspond to TV Shows.
+- The 6,131 missing season_count values correspond to Movies.
+- These duration-related missing values are expected because the two fields apply to different content types.
+
+Status: PASS WITH DOCUMENTED NULL VALUES
+
+### E. Content Type Validation
+
+Query:
+```javascript
+db.netflix_titles.aggregate([
+  {
+    $group: {
+      _id: "$type",
+      totalTitles: { $sum: 1 }
+    }
+  }
+])
+```
+
+Actual Result:
+
+| Content Type | Records |
+|---|---:|
+| Movie | 6,131 |
+| TV Show | 2,676 |
+| Total | 8,807 |
+
+Status: PASS
+
+Only two content categories were found: Movie and TV Show.
+
+### F. Release Year Validation
+
+Query:
+```javascript
+db.netflix_titles.aggregate([
+  {
+    $group: {
+      _id: null,
+      minimumYear: { $min: "$release_year" },
+      maximumYear: { $max: "$release_year" }
+    }
+  }
+])
+```
+
+Actual Result:
+
+- Earliest release year: 1925
+- Latest release year: 2021
+- Missing release years: 0
+
+Status: PASS
+
+All records contain a release year.
+
+### G. Addition Year Validation
+
+Actual Result:
+
+- Earliest addition year: 2008
+- Latest addition year: 2021
+- Missing addition years: 10
+
+The added_year field was compared with the year extracted from date_added.
+
+Result: 0 mismatches among records where both values are available.
+
+Status: PASS WITH 10 MISSING VALUES
+
+### H. Date Validation
+
+Actual Result:
+
+- Total records: 8,807
+- Non-missing date_added values: 8,797
+- Missing date_added values: 10
+- Invalid non-missing dates: 0
+
+Status: PASS
+
+All non-missing date values could be parsed successfully.
+
+### I. Duration Validation
+
+Actual Result:
+
+- Movie records: 6,131
+- TV Show records: 2,676
+- Movies with missing duration_minutes: 0
+- TV Shows with missing season_count: 0
+- Movies incorrectly containing season_count: 0
+- TV Shows incorrectly containing duration_minutes: 0
+
+Status: PASS
+
+The duration fields are correctly separated according to content type.
+
+### J. Complete Duplicate Row Validation
+
+Query:
+```javascript
+db.netflix_titles.aggregate([
+  {
+    $group: {
+      _id: {
+        show_id: "$show_id",
+        title: "$title",
+        type: "$type"
+      },
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      count: { $gt: 1 }
+    }
+  }
+])
+```
+
+Actual Result: 0 duplicate complete records in the cleaned CSV.
+
+Status: PASS
+
+Note: Repeated title names alone do not necessarily mean duplicate records, because different records can represent different content entries.
+
+---
+
+## 4. Validation Summary
+
+| Validation Parameter | Actual Result | Status |
+|---|---:|---|
+| Total records | 8,807 | PASS |
+| Total columns | 14 | PASS |
+| Unique show_id | 8,807 | PASS |
+| Duplicate show_id | 0 | PASS |
+| Duplicate complete rows | 0 | PASS |
+| Missing show_id | 0 | PASS |
+| Missing title | 0 | PASS |
+| Missing release_year | 0 | PASS |
+| Missing date_added | 10 | REVIEW |
+| Missing added_year | 10 | REVIEW |
+| Invalid content types | 0 | PASS |
+| Added-year mismatches | 0 | PASS |
+| Invalid non-missing dates | 0 | PASS |
+
+---
+
+## 5. Important Observations
+
+1. The dataset retains all 8,807 title records and contains no duplicate identifiers.
+
+2. Missing values are concentrated in descriptive fields such as director, cast and country.
+
+3. The missing date_added values are also reflected in added_year, maintaining consistency between the two fields.
+
+4. Movie runtime and TV Show season counts are correctly separated.
+
+5. The dataset covers original release years from 1925 to 2021 and Netflix addition years from 2008 to 2021.
+
+6. The dataset is suitable for catalogue analysis after accounting for documented missing values.
+
+---
+
+## 6. Overall Conclusion
+
+The validation process confirms that the cleaned Netflix dataset contains 8,807 records and 14 columns, with unique identifiers and no completely duplicated rows.
+
+The date and year fields are consistent wherever values are available. Content types and duration-related fields are also correctly structured.
+
+Some missing values remain in descriptive and date-related fields. These have been retained as NULL rather than replaced with artificial values.
+
+Therefore, the dataset is suitable for further MongoDB aggregation, catalogue trend analysis and dashboard development, subject to the documented missing-value limitations.

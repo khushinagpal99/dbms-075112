@@ -1,0 +1,76 @@
+
+# DATA DICTIONARY
+## Netflix Content Catalogue Dataset
+
+### 1. Dataset Overview
+
+| Attribute | Details |
+|---|---|
+| Dataset Name | Netflix Titles Dataset |
+| Total Records | 8,807 |
+| Total Attributes | 14 |
+| Primary Identifier | show_id |
+| Database | MongoDB |
+| Database Name | netflix_project |
+| Collection Name | netflix_titles |
+| Purpose | To analyse Netflix's content catalogue, release patterns, content additions, and content types. |
+
+### 2. Attribute Description
+
+| S. No. | Attribute Name | Data Type | Description | Example |
+|---|---|---|---|---|
+| 1 | show_id | String | Unique identification code assigned to each Netflix title. | s1 |
+| 2 | type | String | Specifies whether the content is a Movie or TV Show. | Movie |
+| 3 | title | String | Name of the movie or television show. | Dick Johnson Is Dead |
+| 4 | director | String | Name of the director associated with the title. | Kirsten Johnson |
+| 5 | cast | String | Names of actors and performers appearing in the title. | Actor names |
+| 6 | countries | String | Country or countries associated with the production of the title. | United States |
+| 7 | genres | String | Category or genre assigned to the content. | Documentaries |
+| 8 | date_added | Date/String | Date on which the title was added to Netflix. | September 9, 2019 |
+| 9 | added_year | Integer | Year in which the title was added to Netflix, derived from date_added. | 2019 |
+| 10 | release_year | Integer | Original release year of the movie or TV show. | 2020 |
+| 11 | rating | String | Content maturity or age classification. | TV-MA |
+| 12 | duration_minutes | Integer | Running time of a movie, measured in minutes. | 90 |
+| 13 | season_count | Integer | Total number of seasons for a TV show. | 2 |
+| 14 | description | String | Short summary or description of the title. | A documentary about... |
+
+### 3. Primary Key and Data Relationships
+
+- **Primary Key:** `show_id`
+- Each record represents one Netflix title.
+- `show_id` uniquely identifies every record.
+- `type` classifies each record into Movie or TV Show.
+- `added_year` is derived from `date_added`.
+- `release_year` represents the original release year and is different from `added_year`.
+
+### 4. Important Data Handling Rules
+
+| Attribute | Data Handling Rule |
+|---|---|
+| show_id | Must be unique and should not be null. |
+| type | Should contain only Movie or TV Show. |
+| title | Should not be null. |
+| date_added | Missing values are retained rather than artificially filled. |
+| added_year | Derived from date_added wherever the date is available. |
+| release_year | Must be a valid numeric year. |
+| duration_minutes | Applicable to Movies only. |
+| season_count | Applicable to TV Shows only. |
+| director, cast, countries, rating | Missing values are retained where information is unavailable. |
+
+### 5. Analytical Relevance
+
+| Analytical Requirement | Attributes Used | Purpose |
+|---|---|---|
+| Catalogue growth over time | added_year | Identify the number of titles added each year. |
+| Content release trends | release_year | Understand the distribution of titles by original release year. |
+| Content type comparison | type, added_year | Compare Movies and TV Shows added over time. |
+| Content acquisition gap | added_year, release_year | Calculate the difference between release year and Netflix addition year. |
+| Genre analysis | genres | Identify popular content categories. |
+| Geographical analysis | countries | Understand the geographical distribution of content. |
+| Audience classification | rating | Analyse the maturity ratings of Netflix content. |
+
+### 6. Dataset Summary
+
+The dataset contains 8,807 Netflix titles, consisting of 6,131 Movies and 2,676 TV Shows. It includes identification, content classification, production, release, addition, duration, and descriptive information.
+
+The data dictionary establishes a standard definition for every attribute and supports consistent data cleaning, MongoDB queries, aggregation pipelines, and dashboard development.

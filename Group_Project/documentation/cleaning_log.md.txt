@@ -1,0 +1,185 @@
+
+# NETFLIX DBMS PROJECT
+# DATA CLEANING LOG
+
+## 1. Objective
+
+The objective of data cleaning was to improve the accuracy, consistency and usability of the Netflix Movies and TV Shows dataset before importing it into the database.
+
+The cleaning process focused on correcting inconsistencies, standardising data types, preserving original identifiers and preparing the dataset for analytical queries.
+
+---
+
+## 2. Dataset Overview
+
+| Parameter | Result |
+|---|---|
+| Dataset | Netflix Movies and TV Shows |
+| Original records | 8,807 |
+| Final title records | 8,807 |
+| Records deleted | 0 |
+| Original identifier | show_id |
+| Main database | netflix_project |
+| Main collection | netflix_titles |
+
+All 8,807 source title records were retained during cleaning.
+
+---
+
+## 3. Cleaning Activities and Actual Results
+
+| No. | Cleaning Activity | Action Performed | Actual Result |
+|---|---|---|---|
+| 1 | Record Count | Compared original and cleaned title records | All 8,807 records retained |
+| 2 | Identifier Restoration | Restored original Netflix show_id values | All 8,807 identifiers matched |
+| 3 | Title Correction | Compared title values with the original source | 5 mismatches corrected |
+| 4 | Text Standardisation | Removed non-breaking and trailing spaces | Applied to affected title values |
+| 5 | Duration Correction | Identified duration values incorrectly stored in rating | 3 records corrected |
+| 6 | Duration Extraction | Separated Movie duration and TV Show season count | Created duration_minutes and season_count |
+| 7 | Date Standardisation | Converted date_added into a date format | Date field standardised |
+| 8 | Addition Year Extraction | Recalculated added_year using date_added | Year field derived from date |
+| 9 | Missing Value Treatment | Preserved genuinely missing values | Missing values retained as NULL |
+| 10 | Data Normalisation | Separated genres, countries, cast and directors | Lookup and bridge tables created |
+| 11 | Duplicate Relationship Check | Removed duplicate title-to-dimension links | Dimension names made distinct |
+
+---
+
+## 4. Detailed Explanation of Corrections
+
+### A. Record Count Preservation
+
+The original dataset contained 8,807 title records.
+
+All 8,807 records were retained in the cleaned title table. No title records were deleted during the cleaning process.
+
+### B. Identifier Restoration
+
+The show_id field was restored using the original Netflix identifiers.
+
+All 8,807 identifiers matched the original source records.
+
+This ensured that every title retained its original identity.
+
+### C. Title Correction
+
+Five title mismatches were identified by comparing the cleaned data with the original source.
+
+These included values that had been automatically interpreted as dates or times.
+
+The original title values were restored and non-breaking or trailing spaces were removed where required.
+
+### D. Duration and Rating Correction
+
+Three records contained duration values in the rating field instead of their correct location.
+
+The incorrect values were:
+
+- 74 min
+- 84 min
+- 66 min
+
+These values were moved into duration_minutes.
+
+The rating field was left NULL for these three records because the actual ratings were unavailable.
+
+### E. Duration Standardisation
+
+The original duration information was separated into two numerical fields:
+
+- duration_minutes: Used for Movies.
+- season_count: Used for TV Shows.
+
+This makes it easier to perform separate analyses for Movies and TV Shows.
+
+### F. Date Standardisation
+
+The date_added field was converted into a standard date format.
+
+The added_year field was recalculated from date_added to maintain consistency between the two fields.
+
+### G. Missing Value Treatment
+
+Missing values in fields such as director, cast, country, date, rating and duration were preserved as NULL.
+
+No artificial values were inserted to fill genuine missing information.
+
+This prevents misleading conclusions during analysis.
+
+### H. Data Normalisation
+
+The dataset was further organised by separating:
+
+- Genres
+- Countries
+- Cast
+- Directors
+
+These were represented through lookup tables and many-to-many bridge tables.
+
+This reduces repeated descriptive values and supports structured relationships between title records and their associated attributes.
+
+### I. Duplicate Relationship Handling
+
+Duplicate title-to-dimension links were removed during normalisation.
+
+Dimension names were maintained as distinct values.
+
+This does not mean that duplicate title records were deleted.
+
+---
+
+## 5. Final Cleaning Summary
+
+| Parameter | Actual Result |
+|---|---:|
+| Original title records | 8,807 |
+| Final title records | 8,807 |
+| Records deleted | 0 |
+| Identifiers restored/matched | 8,807 |
+| Title mismatches corrected | 5 |
+| Incorrect duration values corrected | 3 |
+| New duration-related fields | 2 |
+| Artificial values inserted | 0 |
+
+---
+
+## 6. Final Dataset Structure
+
+The cleaned title table contains the following main fields:
+
+1. show_id
+2. type
+3. title
+4. date_added
+5. added_year
+6. release_year
+7. rating
+8. duration_minutes
+9. season_count
+10. description
+
+Additional lookup and bridge tables support genres, countries, cast and directors.
+
+---
+
+## 7. Impact of Data Cleaning
+
+The cleaning process improved the dataset in the following ways:
+
+- Improved title accuracy by restoring five mismatched titles.
+- Preserved all 8,807 original title records.
+- Corrected three incorrectly placed duration values.
+- Improved date consistency through standardisation.
+- Enabled separate analysis of Movie runtime and TV Show seasons.
+- Preserved missing values without introducing artificial information.
+- Improved the structure of descriptive attributes through normalisation.
+
+---
+
+## 8. Conclusion
+
+The data cleaning process ensured that the Netflix dataset retained its original title records while correcting identified inconsistencies and improving its structure.
+
+The final dataset is more suitable for database storage, MongoDB aggregation queries and dashboard development.
+
+The cleaning process also established a more reliable foundation for analysing Netflix's catalogue evolution through release-year trends, yearly content additions and content-type comparisons.

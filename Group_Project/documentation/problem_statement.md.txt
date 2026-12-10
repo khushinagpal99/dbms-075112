@@ -1,0 +1,50 @@
+
+# Problem Statements – Netflix DBMS Project
+
+## PS01: Evolution of Netflix's Content Catalogue
+
+### Business Context
+Netflix operates as a global streaming platform with a catalogue consisting of Movies and TV Shows released across different years.
+
+Understanding how this catalogue changes over time helps content managers evaluate acquisition patterns and the balance between older and newer titles.
+
+### Problem Statement
+How has Netflix's content catalogue evolved over the years?
+
+### Stakeholder
+Content Portfolio Manager.
+
+### Business Decision
+Determine whether the catalogue is increasingly focused on recently released content or continues to include older titles.
+
+### Analytical Objectives
+1. Identify the number of titles by release year.
+2. Identify the number of titles added to Netflix each year.
+3. Compare Movies and TV Shows added over time.
+4. Calculate the gap between original release year and Netflix addition year.
+
+### Key Metrics
+- Total titles by release year.
+- Total titles added by year.
+- Movie additions by year.
+- TV Show additions by year.
+- Average release-to-addition year gap.
+
+### Database Fields
+- release_year
+- added_year
+- date_added
+- type
+- show_id
+
+### Visualisation
+- Line Chart: Titles by release year.
+- Line Chart: Titles added by year.
+- Grouped Column Chart: Movie vs TV Show additions.
+- Column Chart: Release-to-addition year gap.
+
+### Expected Business Value
+The analysis can help content managers understand catalogue growth, historical acquisition patterns and the balance between different content formats.
+
+### Conclusion
+The findings will provide a historical view of Netflix's catalogue and support more informed content portfolio decisions.

@@ -1,0 +1,59 @@
+
+# Data Model – Netflix DBMS Project
+
+## 1. Database Overview
+
+Database Name: netflix_project
+
+Collection Name: netflix_titles
+
+Database Type: NoSQL – Document-oriented database.
+
+Platform: MongoDB.
+
+## 2. Collection Structure
+
+The Netflix collection stores individual title records as MongoDB documents.
+
+Each document represents one Movie or TV Show.
+
+## 3. Primary Identifier
+
+Field: show_id
+
+Purpose: Uniquely identifies each title in the dataset.
+
+A unique index can be created after confirming there are no duplicate or missing identifiers.
+
+```javascript
+db.netflix_titles.createIndex(
+  { show_id: 1 },
+  { unique: true }
+)
+```
+
+## 4. Important Attributes
+
+| Attribute | Description |
+|---|---|
+| show_id | Unique title identifier |
+| type | Movie or TV Show |
+| title | Title name |
+| release_year | Original release year |
+| date_added | Netflix addition date |
+| added_year | Year of addition |
+
+## 5. Relationship Structure
+
+The dataset is primarily a single-collection document model.
+
+It does not require separate relational tables for the PS01 analysis because the required attributes are stored within each title document.
+
+## 6. Analytical Relevance
+
+The following fields support the analysis:
+
+- release_year: Understand the age distribution of catalogue titles.
+- added_year: Understand yearly catalogue additions.
+- type: Compare Movies and TV Shows.
+- show_id: Identify individual records.
